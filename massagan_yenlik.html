@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Massagan & Yenlik</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;background:#fff;color:#111;font-family:'Inter',sans-serif;font-weight:300;}
+.wrap{min-height:100vh;display:flex;flex-direction:column;}
+.slide{display:none;flex-direction:column;justify-content:center;align-items:flex-start;flex:1;padding:5rem 4rem 2rem;max-width:860px;width:100%;}
+.slide.on{display:flex;}
+.pg{font-size:11px;color:#aaa;letter-spacing:0.15em;margin-bottom:2rem;}
+.big{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:300;line-height:1.15;margin-bottom:1.5rem;}
+.sub{font-size:15px;color:#555;line-height:1.9;max-width:520px;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:3rem;width:100%;margin-top:1.5rem;}
+.col-h{font-size:11px;color:#aaa;letter-spacing:0.15em;margin-bottom:0.75rem;text-transform:uppercase;}
+.col-t{font-size:14px;color:#333;line-height:1.9;}
+textarea{font-family:'Inter',sans-serif;font-weight:300;font-size:14px;color:#111;background:none;border:none;border-bottom:1px solid #ddd;outline:none;width:100%;resize:none;min-height:90px;line-height:1.9;padding:0.25rem 0;}
+textarea::placeholder{color:#ccc;}
+.list{list-style:none;margin-top:0.5rem;}
+.list li{font-size:14px;color:#333;line-height:2;border-bottom:1px solid #eee;padding:0.3rem 0;}
+.list li:last-child{border:none;}
+.num-row{display:flex;gap:5rem;margin-top:1.5rem;}
+.num-big{font-size:6rem;font-weight:300;line-height:1;display:block;}
+.num-label{font-size:11px;color:#aaa;letter-spacing:0.15em;text-transform:uppercase;margin-top:0.5rem;display:block;}
+.history-row{display:flex;gap:2rem;padding:0.7rem 0;border-bottom:1px solid #eee;align-items:flex-start;}
+.history-row:last-child{border:none;}
+.h-date{font-size:11px;color:#aaa;min-width:72px;letter-spacing:0.05em;padding-top:3px;}
+.h-event{font-size:14px;color:#333;line-height:1.6;}
+.h-note{font-size:12px;color:#bbb;font-style:italic;margin-top:3px;}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;margin-top:2rem;}
+.photo-slot{aspect-ratio:4/3;background:#f7f7f7;border:1px solid #e8e8e8;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;overflow:hidden;}
+.photo-slot img{width:100%;height:100%;object-fit:cover;display:none;position:absolute;inset:0;}
+.ph-label{font-size:11px;color:#bbb;letter-spacing:0.1em;text-transform:uppercase;pointer-events:none;}
+.photo-slot input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.tag-wrap{display:flex;flex-wrap:wrap;gap:8px;margin-top:0.75rem;}
+.tag{font-size:12px;color:#555;border:1px solid #ddd;padding:5px 14px;}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 4rem;border-top:1px solid #eee;background:#fff;}
+.nav-btn{font-family:'Inter',sans-serif;font-size:12px;font-weight:400;background:#111;color:#fff;border:none;cursor:pointer;letter-spacing:0.12em;padding:10px 22px;text-transform:uppercase;transition:background 0.15s;}
+.nav-btn:hover{background:#333;}
+.nav-btn:disabled{background:#e0e0e0;color:#aaa;cursor:default;}
+.dots{display:flex;gap:7px;align-items:center;}
+.dot{width:5px;height:5px;border-radius:50%;background:#ddd;transition:background 0.2s;}
+.dot.on{background:#111;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="slide on" id="s0">
+  <p class="pg">03.06.25 — 03.06.26</p>
+  <h1 class="big">Massagan<br>& Yenlik</h1>
+  <p class="sub">A year. Both sides of it.</p>
+</div>
+
+<div class="slide" id="s1">
+  <p class="pg">01 — the world meanwhile</p>
+  <h2 class="big">While we weren't<br>paying attention</h2>
+  <div style="width:100%;margin-top:0.5rem;">
+    <div class="history-row"><span class="h-date">Jan 2025</span><div><div class="h-event">Trump became president again</div><div class="h-note">the bar for chaos was being set early</div></div></div>
+    <div class="history-row"><span class="h-date">Jun 2025</span><div><div class="h-event">Andrew Tate visited Kazakhstan</div><div class="h-note">this is exactly when things started. make of that what you will</div></div></div>
+    <div class="history-row"><span class="h-date">2025</span><div><div class="h-event">AI took over everything</div><div class="h-note">this website still took effort though</div></div></div>
+    <div class="history-row"><span class="h-date">2025–26</span><div><div class="h-event">IB exam season</div><div class="h-note">both survived. somehow still found time for each other</div></div></div>
+    <div class="history-row"><span class="h-date">2026</span><div><div class="h-event">Kazakhstan remained Kazakhstan</div><div class="h-note">consistent. more than most things this year</div></div></div>
+  </div>
+  <div class="photo-grid">
+    <div class="photo-slot" id="ph0"><span class="ph-label">+ photo</span><input type="file" accept="image/*" onchange="loadPhoto(this,'ph0')"><img></div>
+    <div class="photo-slot" id="ph1"><span class="ph-label">+ photo</span><input type="file" accept="image/*" onchange="loadPhoto(this,'ph1')"><img></div>
+    <div class="photo-slot" id="ph2"><span class="ph-label">+ photo</span><input type="file" accept="image/*" onchange="loadPhoto(this,'ph2')"><img></div>
+  </div>
+</div>
+
+<div class="slide" id="s2">
+  <p class="pg">02 — vibe check</p>
+  <h2 class="big">Which bathroom<br>are you</h2>
+  <p class="sub">Six bathrooms. Each of you picks one — what vibe do I give off? What vibe do you give off to me?</p>
+  <p style="font-size:12px;color:#bbb;margin-top:2rem;font-style:italic;">[ add your 6 bathroom images here ]</p>
+</div>
+
+<div class="slide" id="s3">
+  <p class="pg">03 — most memorable moment</p>
+  <h2 class="big">The one<br>that stays</h2>
+  <div class="two">
+    <div><p class="col-h">Massagan</p><p class="col-t">MUN. And our first recycling hangout.</p></div>
+    <div><p class="col-h">Yenlik</p><textarea placeholder="yours..."></textarea></div>
+  </div>
+</div>
+
+<div class="slide" id="s4">
+  <p class="pg">04 — one regret</p>
+  <h2 class="big">If I could<br>redo one thing</h2>
+  <div class="two">
+    <div><p class="col-h">Massagan</p><p class="col-t">I couldn't support you when you were at your lowest.</p></div>
+    <div><p class="col-h">Yenlik</p><textarea placeholder="yours..."></textarea></div>
+  </div>
+</div>
+
+<div class="slide" id="s5">
+  <p class="pg">05 — best meme</p>
+  <h2 class="big">The meme<br>of the year</h2>
+  <p class="sub" style="margin-top:0.5rem;">Yenlik picks from the six.</p>
+  <p style="font-size:12px;color:#bbb;margin-top:2rem;font-style:italic;">[ add your 6 memes here ]</p>
+</div>
+
+<div class="slide" id="s6">
+  <p class="pg">06 — a song</p>
+  <h2 class="big">The one that<br>played on repeat</h2>
+  <div class="two">
+    <div><p class="col-h">Massagan</p><p class="col-t" style="font-size:16px;">For the First Time<br><span style="color:#aaa;font-size:12px;text-transform:uppercase;letter-spacing:0.1em;">Mac DeMarco</span></p></div>
+    <div><p class="col-h">Yenlik</p><textarea placeholder="song, artist..."></textarea></div>
+  </div>
+</div>
+
+<div class="slide" id="s7">
+  <p class="pg">07 — fumble count</p>
+  <h2 class="big">The scoreboard<br>nobody asked for</h2>
+  <div class="num-row">
+    <div><span class="num-big">6</span><span class="num-label">fumbles</span></div>
+    <div><span class="num-big">7</span><span class="num-label">lessons learned</span></div>
+  </div>
+  <p style="font-size:14px;color:#aaa;font-style:italic;margin-top:2rem;">still a net positive. barely.</p>
+</div>
+
+<div class="slide" id="s8">
+  <p class="pg">08 — favorite activities</p>
+  <h2 class="big">What we<br>actually did</h2>
+  <div class="two">
+    <div><p class="col-h">Massagan</p><div class="tag-wrap"><span class="tag">roblox</span><span class="tag">anime</span><span class="tag">hanging out</span><span class="tag">yapping irl</span><span class="tag">yapping online</span><span class="tag">schoolwork together</span></div></div>
+    <div><p class="col-h">Yenlik</p><textarea placeholder="add yours..."></textarea></div>
+  </div>
+</div>
+
+<div class="slide" id="s9">
+  <p class="pg">09 — like / hate</p>
+  <h2 class="big">Honest<br>inventory</h2>
+  <div class="two">
+    <div><p class="col-h">Massagan on Yenlik</p><ul class="list"><li>your simple humour</li><li>your empathy for others</li><li>your reflectiveness</li><li>your dedication</li><li>your rage</li><li style="color:#bbb;">hate: your lack of sleep and food</li></ul></div>
+    <div><p class="col-h">Yenlik on Massagan</p><textarea placeholder="be honest..." style="min-height:160px;"></textarea></div>
+  </div>
+</div>
+
+<div class="slide" id="s10">
+  <p class="pg">10 — grateful / still unhappy</p>
+  <h2 class="big">Both things<br>can be true</h2>
+  <div class="two">
+    <div><p class="col-h">Massagan</p><p class="col-t">Grateful you always supported me even when I couldn't give back. For forgiving me. For being open and honest even when hurt. For being in my life.</p><p class="col-t" style="margin-top:1rem;color:#aaa;font-style:italic;">But I wish your health gets better. Soon.</p></div>
+    <div><p class="col-h">Yenlik</p><textarea placeholder="grateful for...&#10;&#10;but still unhappy about..." style="min-height:140px;"></textarea></div>
+  </div>
+</div>
+
+<div class="slide" id="s11">
+  <p class="pg">11 — what we learned</p>
+  <h2 class="big">About each other.<br>About ourselves.</h2>
+  <div class="two">
+    <div><p class="col-h">Massagan</p><p class="col-t">My biggest flaw is getting offended for not getting attention — and forgetting all the attention that was actually there.</p><p class="col-t" style="margin-top:1rem;">I need to accept my mistakes better. I learned how to listen. I hope.</p><p class="col-t" style="margin-top:1rem;color:#aaa;font-style:italic;">You are a person of your own temple — [finishing this thought]</p></div>
+    <div><p class="col-h">Yenlik</p><textarea placeholder="what did you learn..." style="min-height:140px;"></textarea></div>
+  </div>
+</div>
+
+<div class="slide" id="s12">
+  <p class="pg">12 — wishes</p>
+  <h2 class="big">For the year<br>ahead</h2>
+  <div class="two">
+    <div><p class="col-h">Massagan</p><ul class="list"><li>I wish you pass all your exams and cook admissions season</li><li>I wish I do the same</li><li>I wish we'll be there for each other through this</li></ul></div>
+    <div><p class="col-h">Yenlik</p><textarea placeholder="your wishes..." style="min-height:120px;"></textarea></div>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn" id="prev-btn" onclick="go(-1)" disabled>← prev</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav-btn" id="next-btn" onclick="go(1)">next →</button>
+</div>
+
+</div>
+<script>
+var cur=0,total=13;
+var dots=document.getElementById('dots');
+for(var i=0;i<total;i++){var d=document.createElement('div');d.className='dot'+(i===0?' on':'');dots.appendChild(d);}
+function go(dir){
+  document.getElementById('s'+cur).classList.remove('on');
+  dots.children[cur].classList.remove('on');
+  cur=Math.max(0,Math.min(total-1,cur+dir));
+  document.getElementById('s'+cur).classList.add('on');
+  dots.children[cur].classList.add('on');
+  document.getElementById('prev-btn').disabled=cur===0;
+  document.getElementById('next-btn').disabled=cur===total-1;
+}
+function loadPhoto(input,id){
+  var file=input.files[0];
+  if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(e){
+    var slot=document.getElementById(id);
+    var img=slot.querySelector('img');
+    img.src=e.target.result;
+    img.style.display='block';
+    slot.querySelector('.ph-label').style.display='none';
+  };
+  reader.readAsDataURL(file);
+}
+</script>
+</body>
+</html>
